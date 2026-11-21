@@ -4,7 +4,7 @@ Fine-grained classification of 120 dog breeds using the official Stanford Dogs t
 
 ## Current result
 
-The validation-selected checkpoint reached **82.50% validation accuracy** at epoch 2. On the untouched official 8,580-image test partition it reached **82.26% top-1 accuracy**, **82.11% macro precision**, **81.84% macro recall**, and **81.22% macro F1**. The earlier ResNet-18 baseline scored 66.08% test accuracy. This is a single-seed result; it is not a controlled architecture-only comparison or a state-of-the-art claim.
+The validation-selected ImageNet-pretrained EfficientNet-B0 checkpoint reached **82.50% validation accuracy** at epoch 2. On the untouched official 8,580-image test partition it reached **82.26% top-1 accuracy**, **82.11% macro precision**, **81.84% macro recall**, and **81.22% macro F1**. The earlier ResNet-18 baseline scored 66.08% test accuracy. This is a single-seed result; it is not a controlled architecture-only comparison or a state-of-the-art claim.
 
 ## Reproduce
 
