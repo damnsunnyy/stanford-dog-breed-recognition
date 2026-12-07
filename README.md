@@ -12,6 +12,14 @@ Install dependencies from `requirements.txt`, then run `python train_stanford_do
 
 The trained checkpoint is `stanford_dogs_efficientnet_b0.pt`. The run also writes the confusion matrix and per-breed metrics CSV files. `research.ipynb` contains the data preparation, training, evaluation, and single-image prediction workflow.
 
+To classify a new image with the saved checkpoint and print the five most likely breeds, run:
+
+```bash
+python predict_stanford_dog.py path/to/dog.jpg
+```
+
+Use `--top-k 10` to show more predictions. The script accepts common image formats supported by Pillow and converts images to RGB before applying the model's evaluation preprocessing.
+
 ## Dataset
 
 The dataset files are not included in this repository. From the repository directory, run:
