@@ -33,3 +33,13 @@ This downloads the official Stanford `images.tar` and `lists.tar` archives and p
 If Stanford's server cannot be reached, download [images.tar](http://vision.stanford.edu/aditya86/ImageNetDogs/images.tar) and [lists.tar](http://vision.stanford.edu/aditya86/ImageNetDogs/lists.tar) in a browser and save both in the repository's `.stanford_dogs_downloads/` folder (create it if needed), keeping the original filenames. Then rerun `python download_stanford_dogs.py`. After preparation, run `python evaluate_stanford_dogs.py`, or run the downloader before `python train_stanford_dogs.py`.
 
 The downloader uses the archives published on the [Stanford Dogs dataset page](http://vision.stanford.edu/aditya86/ImageNetDogs/main.html). The held-out test list is used only for final scoring.
+
+## Project scope and engineering notes
+
+> **Project focus:** Computer-vision research project for 120-class Stanford Dogs breed classification.
+
+Model checkpoints and dataset access are separate from source code. Document dataset provenance, environment setup, held-out evaluation and checkpoint size; do not imply the dataset is bundled unless it is.
+
+### Verification status
+
+Build, automated tests, accessibility, responsive behaviour, deployment availability and Lighthouse metrics must be recorded from an actual run. No score or live availability is asserted until measured.
