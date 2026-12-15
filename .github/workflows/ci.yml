@@ -1,0 +1,28 @@
+name: Stanford Dogs CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: stanford-dogs-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Compile Python modules
+        run: python -m compileall -q download_stanford_dogs.py predict_stanford_dog.py train_stanford_dogs.py evaluate_stanford_dogs.py plot_stanford_dogs_results.py
+      - name: Run lightweight safety tests
+        run: python -m unittest discover -s tests -v

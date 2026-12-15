@@ -1,0 +1,24 @@
+name: Research or tooling proposal
+description: Suggest a reproducibility or evaluation improvement
+title: "[Research]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Research question or engineering problem
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed method
+    validations:
+      required: true
+  - type: checkboxes
+    id: integrity
+    attributes:
+      label: Evaluation integrity
+      options:
+        - label: The proposal preserves the official test split as held out during model selection.
+          required: true

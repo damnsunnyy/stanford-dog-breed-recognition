@@ -8,8 +8,8 @@ import time
 ROOT = Path(__file__).parent
 DATASET_DIR = ROOT / "stanford_dogs_dataset"
 URLS = {
-    "images.tar": "http://vision.stanford.edu/aditya86/ImageNetDogs/images.tar",
-    "lists.tar": "http://vision.stanford.edu/aditya86/ImageNetDogs/lists.tar",
+    "images.tar": "https://vision.stanford.edu/aditya86/ImageNetDogs/images.tar",
+    "lists.tar": "https://vision.stanford.edu/aditya86/ImageNetDogs/lists.tar",
 }
 ARCHIVE_DIR = ROOT / ".stanford_dogs_downloads"
 
@@ -18,10 +18,14 @@ def safe_extract(archive: tarfile.TarFile, destination: Path) -> None:
     """Extract an archive while rejecting paths that escape the destination."""
     destination = destination.resolve()
     for member in archive.getmembers():
+        # Links and device nodes can escape the destination after extraction.
+        if member.issym() or member.islnk() or member.isdev():
+            raise RuntimeError(f"Unsupported link or device in archive: {member.name}")
         target = (destination / member.name).resolve()
         if target != destination and destination not in target.parents:
             raise RuntimeError(f"Unsafe path in archive: {member.name}")
-    archive.extractall(destination)
+    # Python 3.12's data filter also rejects unsafe modes and link targets.
+    archive.extractall(destination, filter="data")
 
 
 def download(url: str, destination: Path) -> None:
