@@ -6,6 +6,7 @@ import torch
 from PIL import Image
 from torch import nn
 from torchvision import models, transforms
+from checkpoint_utils import validate_checkpoint_metadata
 
 ROOT = Path(__file__).parent
 CHECKPOINT = ROOT / "stanford_dogs_efficientnet_b0.pt"
@@ -31,8 +32,8 @@ def main():
     if not CHECKPOINT.is_file():
         parser.error("model checkpoint missing; run `python train_stanford_dogs.py` first")
 
-    checkpoint = torch.load(CHECKPOINT, map_location=DEVICE, weights_only=False)
-    class_names = checkpoint["class_names"]
+    checkpoint = torch.load(CHECKPOINT, map_location=DEVICE, weights_only=True)
+    class_names = validate_checkpoint_metadata(checkpoint)
     model = models.efficientnet_b0(weights=None)
     model.classifier[1] = nn.Linear(model.classifier[1].in_features, len(class_names))
     model.load_state_dict(checkpoint["model_state_dict"])
