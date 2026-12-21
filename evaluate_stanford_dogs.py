@@ -7,6 +7,7 @@ from pathlib import Path
 from torch import nn
 from torch.utils.data import DataLoader, Subset
 from torchvision import datasets, models, transforms
+from checkpoint_utils import validate_checkpoint_metadata
 
 ROOT = Path(__file__).parent
 DEVICE = torch.device("mps" if torch.backends.mps.is_available() else "cuda" if torch.cuda.is_available() else "cpu")
@@ -31,7 +32,8 @@ for v in values:
 lookup={Path(p).relative_to(IMAGE_ROOT).as_posix():i for i,(p,_) in enumerate(ds.samples)}
 indices=[lookup[p] for p in paths]
 loader=DataLoader(Subset(ds,indices),batch_size=32,shuffle=False,num_workers=0)
-ckpt=torch.load(ROOT/"stanford_dogs_efficientnet_b0.pt",map_location=DEVICE,weights_only=False)
+ckpt=torch.load(ROOT/"stanford_dogs_efficientnet_b0.pt",map_location=DEVICE,weights_only=True)
+validate_checkpoint_metadata(ckpt, expected_classes=ds.classes)
 model=models.efficientnet_b0(weights=None)
 model.classifier[1]=nn.Linear(model.classifier[1].in_features,120)
 model.load_state_dict(ckpt["model_state_dict"])
